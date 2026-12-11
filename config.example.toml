@@ -1,0 +1,48 @@
+# freeze-guard settings.
+# Copy this file to config.toml (same folder) and edit it.
+# config.toml is ignored by git because it holds your TP-Link password.
+
+[location]
+# Your house. In Google Maps, right-click your roof — the first item is "lat, lon".
+latitude = 41.8781
+longitude = -87.6298
+# The National Weather Service asks every app to identify itself with an email.
+user_agent = "freeze-guard (your-email@example.com)"
+
+[rules]
+# Turn the plugs on when an upcoming hour is at or below this temperature (°F)...
+max_temp_f = 33
+# ...AND has at least this chance of precipitation (%).
+min_precip_chance = 40
+# How far ahead to look, so the plugs are already on when the storm starts.
+lead_minutes = 30
+# Keep the plugs on this long after the last stormy hour in the forecast.
+tail_hours = 8
+
+[control]
+# "auto" = follow the forecast (normal).
+# "on"   = force on, ignore the forecast.
+# "off"  = force off, ignore the forecast (e.g. on vacation or in spring).
+mode = "auto"
+
+[kasa]
+# Your Kasa app login. Newer plugs need it even for control on your home network.
+# Leave these blank if you'd rather set KASA_USERNAME / KASA_PASSWORD environment variables.
+username = ""
+password = ""
+
+# One [[plugs]] block per plug. Use `kasa discover` to find the IP addresses,
+# then reserve those IPs in your router so they never change.
+[[plugs]]
+name = "front"
+host = "192.168.1.50"
+# outlets = [0]   # optional: only control these outlets on a 2-outlet plug (default: all of them)
+
+[[plugs]]
+name = "back"
+host = "192.168.1.51"
+
+[files]
+# Relative paths are relative to this config file's folder.
+state = "state.json"
+log = "freeze-guard.log"

@@ -1,0 +1,188 @@
+{
+  "type": "Feature",
+  "properties": {
+    "units": "us",
+    "periods": [
+      {
+        "number": 1,
+        "startTime": "2026-12-11T18:00:00-06:00",
+        "endTime": "2026-12-11T19:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 36,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 10
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Mostly Cloudy"
+      },
+      {
+        "number": 2,
+        "startTime": "2026-12-11T19:00:00-06:00",
+        "endTime": "2026-12-11T20:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 34,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 20
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Mostly Cloudy"
+      },
+      {
+        "number": 3,
+        "startTime": "2026-12-11T20:00:00-06:00",
+        "endTime": "2026-12-11T21:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 32,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 60
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Chance Freezing Rain"
+      },
+      {
+        "number": 4,
+        "startTime": "2026-12-11T21:00:00-06:00",
+        "endTime": "2026-12-11T22:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 31,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 80
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Freezing Rain"
+      },
+      {
+        "number": 5,
+        "startTime": "2026-12-11T22:00:00-06:00",
+        "endTime": "2026-12-11T23:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 30,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 80
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Freezing Rain Likely"
+      },
+      {
+        "number": 6,
+        "startTime": "2026-12-11T23:00:00-06:00",
+        "endTime": "2026-12-12T00:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 30,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 55
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Chance Light Snow"
+      },
+      {
+        "number": 7,
+        "startTime": "2026-12-12T00:00:00-06:00",
+        "endTime": "2026-12-12T01:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 29,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 30
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Slight Chance Light Snow"
+      },
+      {
+        "number": 8,
+        "startTime": "2026-12-12T01:00:00-06:00",
+        "endTime": "2026-12-12T02:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 28,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 10
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Cloudy"
+      },
+      {
+        "number": 9,
+        "startTime": "2026-12-12T02:00:00-06:00",
+        "endTime": "2026-12-12T03:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 27,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 5
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Cloudy"
+      },
+      {
+        "number": 10,
+        "startTime": "2026-12-12T03:00:00-06:00",
+        "endTime": "2026-12-12T04:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 27,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": null
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Partly Cloudy"
+      },
+      {
+        "number": 11,
+        "startTime": "2026-12-12T04:00:00-06:00",
+        "endTime": "2026-12-12T05:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 26,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 0
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Partly Cloudy"
+      },
+      {
+        "number": 12,
+        "startTime": "2026-12-12T05:00:00-06:00",
+        "endTime": "2026-12-12T06:00:00-06:00",
+        "isDaytime": false,
+        "temperature": 26,
+        "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 0
+        },
+        "windSpeed": "10 mph",
+        "windDirection": "NE",
+        "shortForecast": "Mostly Clear"
+      }
+    ]
+  }
+}
