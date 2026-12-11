@@ -2,7 +2,7 @@
 
 Turns Kasa outdoor plugs **on about 30 minutes before freezing precipitation** and keeps them on
 **8 hours after it ends**, using the free National Weather Service hourly forecast.
-It's one small Python program that a spare computer runs every 10 minutes with cron.
+It's one small Python program that a spare Mac runs every 10 minutes with cron.
 There's no cloud service and no Alexa in the loop.
 
 ## How it decides
@@ -31,23 +31,87 @@ If the plugs are in an on-window they stay on; otherwise they're left as they ar
 
 ## What you need
 
-- A computer that stays on: a Raspberry Pi, an old laptop or a mini PC. Linux or macOS is easiest
-  (see the Windows note below). **Turn off sleep/suspend** on it.
-- Python 3.11 or newer (`python3 --version`).
-- The plugs already set up in the Kasa app, on the same Wi-Fi/network as that computer.
+- A Mac that stays on and plugged in. An old one is fine, as long as it runs **macOS 10.15 (Catalina)
+  or newer** (Apple menu → **About This Mac**). If it's a laptop, leave the lid open.
+- Two free programs on that Mac, **Git** and **Python**. The section below walks you through
+  installing them.
+- The plugs already set up in the Kasa app, on the same Wi-Fi/network as that Mac.
+
+## Before you start: prepare the Mac
+
+Do all of this on the Mac that will stay on. You only have to do it once.
+
+### 1. Open Terminal
+
+Press Cmd+Space, type `Terminal`, and press Enter. This is a window where you type a command and
+press Enter to run it. In this guide, commands are in gray boxes. Copy one line at a time, paste it
+in, press Enter, and wait for it to finish before doing the next.
+
+### 2. Install Git
+
+Git downloads this project's code, and updates to it. You don't need a GitHub account.
+
+Run this, then click **Install** in the window that pops up:
+
+```bash
+xcode-select --install
+```
+
+It can take a while on an old Mac. If it says the tools are already installed, you're set.
+If it doesn't work, see [git-scm.com](https://git-scm.com/downloads/mac) for other ways to install Git.
+
+### 3. Install Python
+
+Python is the language the program is written in, so the Mac needs it to run the program. Do this
+even if the Mac already has Python, because Apple's copy is too old.
+
+1. Go to the [Python 3.14.11 page](https://www.python.org/downloads/release/python-31411/), scroll to
+   **Files** at the bottom, and download the **macOS installer**.
+2. Open the downloaded file and click through the installer.
+3. In Finder, open **Applications → Python 3.14** and double-click **Install Certificates.command**.
+   **Don't skip this:** without it, Python can't make secure connections and the forecast download fails.
+
+### 4. Check that both worked
+
+**Quit Terminal (Cmd+Q) and open it again**, then run:
+
+```bash
+git --version
+python3.14 --version
+```
+
+Each should print a version number.
+
+### 5. Keep the Mac awake
+
+The program can't run while the Mac is asleep. This turns off sleep while it's plugged in (the
+screen can still turn off):
+
+```bash
+sudo pmset -c sleep 0
+```
+
+It asks for the Mac's password. Nothing shows up while you type it; that's normal.
 
 ## Setup
 
 ### 1. Get the code
 
 ```bash
-git clone <this repo's URL> ~/kasa-freeze-guard
-cd ~/kasa-freeze-guard
-python3 -m venv .venv
-.venv/bin/pip install -e .
+cd ~
+git clone https://github.com/Obi-Jacobi/kasa-freeze-guard.git
+cd kasa-freeze-guard
+python3.14 -m venv .venv
+.venv/bin/pip install --only-binary :all: -e .
 ```
 
-(On a Raspberry Pi or Debian/Ubuntu you may first need `sudo apt install python3-venv git`.)
+What this does: `git clone` downloads the code into a `kasa-freeze-guard` folder in your home folder.
+The last two lines set up a private copy of Python inside that folder (named `.venv`) and
+install the program into it. (`--only-binary :all:` gets ready-made versions of everything it needs.
+Without it, the install can fail on older Intel Macs.)
+
+**Run the rest of the commands from inside that folder.** If you close Terminal and come back
+later, run `cd ~/kasa-freeze-guard` first.
 
 ### 2. Find the plugs
 
@@ -76,9 +140,12 @@ Quick test that you can control one:
 
 ```bash
 cp config.example.toml config.toml
-chmod 600 config.toml      # it holds your password; keep it private
+chmod 600 config.toml
 nano config.toml
 ```
+
+`chmod` keeps other accounts on the Mac from reading the file, since it holds your password.
+`nano` is a simple text editor. When you're done, press Ctrl+O then Enter to save, and Ctrl+X to exit.
 
 Set your latitude/longitude, an email for `user_agent`, your Kasa login, and the plug IPs.
 `config.toml` is in `.gitignore`, so it never gets committed.
@@ -100,17 +167,20 @@ This prints the next 12 forecast hours, marks the ones that count as stormy, and
 
 ### 6. Schedule it with cron
 
+Cron is the Mac's built-in tool for running programs on a schedule. Open its list of jobs:
+
 ```bash
-crontab -e
+EDITOR=nano crontab -e
 ```
 
-Add this line (adjust the path if you cloned somewhere else):
+Add this line (adjust the path if you put the code somewhere else), then save and exit
+`nano` like before. If the Mac asks whether Terminal may make changes, click **OK**.
 
 ```
 */10 * * * * cd $HOME/kasa-freeze-guard && .venv/bin/freeze-guard --config config.toml
 ```
 
-This runs it every 10 minutes. Check that it's running:
+This runs it every 10 minutes. Wait 10 minutes, then check that it's running (Ctrl+C to stop watching):
 
 ```bash
 tail -f ~/kasa-freeze-guard/freeze-guard.log
@@ -132,24 +202,29 @@ Each run logs one line plus one line per plug, e.g.
   plugs back to what the forecast says. Use `mode` for anything longer than a few minutes.
 - **Tuning:** if it turns on too often for light flurries, raise `min_precip_chance`. If you want
   it on for near-freezing rain too, raise `max_temp_f` to 34–35.
+- **Getting updates:** when there's a new version of the code, run these (your `config.toml` is
+  left alone):
+
+  ```bash
+  cd ~/kasa-freeze-guard
+  git pull
+  .venv/bin/pip install --only-binary :all: -e .
+  ```
 
 ## Troubleshooting
 
-| Log says | Likely cause / fix |
+| Problem or log message | Likely cause / fix |
 |---|---|
+| `command not found` | Git or Python isn't installed, or Terminal was open during the install. Quit and reopen Terminal, then recheck [Before you start](#before-you-start-prepare-the-mac). If it's `.venv/bin/...`, run `cd ~/kasa-freeze-guard` first. |
+| `No matching distribution found` or a `Failed building` error during the install | Check that the Mac has macOS 10.15 or newer, and that you used the exact install command from step 1. |
+| `CERTIFICATE_VERIFY_FAILED` | Run **Install Certificates.command** ([Install Python](#3-install-python), step 3). |
 | `Forecast unavailable` | Internet or NWS hiccup. Occasional ones are fine; if constant, check `latitude`/`longitude` (must be in the US). |
 | `FAILED to set ...: AuthenticationError` | Kasa login wrong or missing in `config.toml`. Test with the `kasa` command in step 2. |
 | `FAILED to set ...: TimeoutError` / `no device answered` | Plug unplugged, off Wi-Fi, or its IP changed. Run `kasa discover`. |
-| Nothing new in the log | Cron isn't running it. Check `crontab -l`, and that the computer isn't asleep. |
+| Nothing new in the log | Cron isn't running it. Check `crontab -l`, and that the Mac isn't asleep. |
 
 **Firmware updates:** TP-Link has changed how local control works in past firmware updates. If it
 works now, consider turning off automatic firmware updates for these plugs in the Kasa app.
-
-## Windows
-
-Cron doesn't exist on Windows; use **Task Scheduler** instead. Create a task that runs every 10 minutes:
-program `C:\path\to\kasa-freeze-guard\.venv\Scripts\freeze-guard.exe`, arguments
-`--config config.toml`, "Start in" `C:\path\to\kasa-freeze-guard`.
 
 ## Development
 
